@@ -3,7 +3,7 @@
 A command-line tool for flagging and removing bad frequency channels from pulsar FITS archives observed with the **uGMRT** (upgraded Giant Metrewave Radio Telescope). Channels are identified by computing a per-channel S/N and clipping those that fall below a threshold.
 
 **Author:** Churchil Dwivedi, Avinash Kumar Paladi  
-**Email:** avinashkumarpaladi@gmail.com
+**Email:** churchil.gw4@gmail.com, avinashkumarpaladi@gmail.com
 
 ---
 
