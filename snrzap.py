@@ -9,7 +9,7 @@ below a threshold, optionally saves a zapped archive via `paz`, and
 logs all output to stdout (redirect with `>`).
 
 Usage:
-    python3 snrzap.py <FITS-file> [options] > <psrname>.zaplog.factor<f>.log
+    python3 snrzap.py <FITS-files>... [options] > <psrname>.zaplog.factor<f>.log
 
 Options:
     --factor FACTOR          Sigma-clipping factor f  (default: 1.0)
@@ -448,7 +448,7 @@ def parse_args():
             "Examples:\n"
             "  python3 snrzap.py obs.fits --factor 1.5 --save"
             " > J0437.zaplog.factor1.5.log\n"
-            "  python3 snrzap.py obs.fits --snr-threshold 10 --method Max --save\n"
+            "  python3 snrzap.py *.fits --snr-threshold 10 --method Max --save\n"
             "  python3 snrzap.py obs.fits --factor 2 --method medianWeq --save\n"
             "  python3 snrzap.py obs.fits --factor 1 --save"
             " --output J0437.Band3.snrzap.fits"
@@ -456,9 +456,10 @@ def parse_args():
     )
 
     parser.add_argument(
-        "fits_file",
-        metavar="FITS-file",
-        help="Input PSRCHIVE FITS archive.",
+        "fits_files",
+        nargs="+",
+        metavar="FITS-files",
+        help="Input PSRCHIVE FITS archive(s).",
     )
     parser.add_argument(
         "--factor",
@@ -502,14 +503,17 @@ def parse_args():
 def main():
     args = parse_args()
 
-    snr_zapper(
-        filename      = args.fits_file,
-        factor        = args.factor,
-        snr_threshold = args.snr_threshold,
-        method        = args.method,
-        save          = args.save,
-        outfile       = None,
-    )
+    for f in args.fits_files:
+        print(f"Processing: {f}")
+        snr_zapper(
+            filename      = f,
+            factor        = args.factor,
+            snr_threshold = args.snr_threshold,
+            method        = args.method,
+            save          = args.save,
+            outfile       = None,
+        )
+        print()
 
 
 if __name__ == "__main__":

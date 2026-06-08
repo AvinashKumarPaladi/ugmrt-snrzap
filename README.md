@@ -5,6 +5,8 @@ A command-line tool for flagging and removing bad frequency channels from pulsar
 **Author:** Churchil Dwivedi, Avinash Kumar Paladi  
 **Email:** churchil.gw4@gmail.com, avinashkumarpaladi@gmail.com
 
+**Acknowledgments:** These codes were initially written by Churchil Dwivedi and later modified and expanded by Avinash Kumar Paladi.
+
 ---
 
 ## What it does
@@ -46,14 +48,14 @@ No additional installation step is needed — the script runs directly.
 ## Usage
 
 ```bash
-python3 snrzap.py <FITS-file> [options] > <psrname>.zaplog.factor<f>.log
+python3 snrzap.py <FITS-files>... [options] > <psrname>.zaplog.factor<f>.log
 ```
 
 ### Arguments
 
 | Argument | Type | Description |
 |---|---|---|
-| `FITS-file` | positional (required) | Input PSRCHIVE FITS archive |
+| `FITS-files` | positional (required) | Input PSRCHIVE FITS archive(s) |
 | `--factor FACTOR` | optional float | Sigma-clipping factor `f`. Cutoff = `mean(SNR) − f × std(SNR)`. Ignored if `--snr-threshold` is set. (default: `1.0`) |
 | `--snr-threshold VALUE` | optional float | Fixed SNR cutoff. Overrides `--factor` if provided. |
 | `--method METHOD` | optional str | SNR method: `Max` \| `Weq` \| `medianWeq` (default: `Weq`) |
@@ -79,9 +81,9 @@ python3 snrzap.py obs.fits --factor 1.5
 python3 snrzap.py obs.fits --factor 1.5 --save > J0437.zaplog.factor1.5.log
 ```
 
-**Use a fixed SNR cutoff with the Max method:**
+**Process multiple files with a fixed SNR cutoff using the Max method:**
 ```bash
-python3 snrzap.py obs.fits --snr-threshold 10 --method Max --save
+python3 snrzap.py *.fits --snr-threshold 10 --method Max --save
 ```
 
 **Use the medianWeq method with factor 2:**
